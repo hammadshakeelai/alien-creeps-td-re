@@ -4,6 +4,25 @@ All notable reverse engineering discoveries, patches, and modding builds for **A
 
 ---
 
+## [v4.0.0 — Phase 2 OMEGA SECTOR (Levels 51–60)] — 2026-11-21
+
+### Added
+- **10-Level, 30-Mission "OMEGA SECTOR" Custom Campaign (`src/custom_levels_builder.py`):**
+  - Added **Pins `51–60` (`C1_12–C1_21`)** across 10 distinct, 100% locally-bundled Area 1 arenas (`Level2..5`, `Level_miniboss_area1`, `Level_Challenge_1..2`, `Extra1_1..3`) with Campaign (`e`), Veteran (`n`), and Spec Ops (`h`) modes.
+  - **20–25 marathon waves** per level, **24–28 open weapon circles (`TowerPlot`)**, **2–3 Super-Tesla Coils**, and **4–6 Ion Tank Bosses** on final waves.
+  - **Dynamic Mid-Game Routes & Live Alien Teleporter Portals:** Dropship door/ramp openings (`Level 51`), Triple Burrowing `TunnelBeast` worm bosses (`Level 52`), live `"u": true` wormhole teleporters with `Teleport_effect.plist` (`Levels 53, 56, 57, 58, 59, 60`), exploding flank breaches, aerial corridors, and mid-battle route shifts.
+- **6 Controllable Heroes on Screen (`Towers.objdef` + `Troops.objdef`):**
+  - Added `AlliedHeroPad_Gatling`, `AlliedHeroPad_Drone`, and `AlliedHeroPad_Commando` (`TroopOwner` `freeUnits: true`, `range: 950`, `4s` auto-respawn) spawning 4 green-bar, player-team, map-wide selectable extra heroes (`OmegaGatlingHero`, `OmegaSkyDroneHero`, `2× OmegaCommandoHero`) alongside the 2 Level-20 HUD Heroes with zero HUD breakage.
+- **Global Always-3-Stars-On-Win:** Set `2stars: 0, 3stars: 0` across all **247 maps** (217 vanilla + 30 custom) so winning with even 1 life remaining always awards 3 Stars.
+- **Road-Safe & HUD-Safe Placement Engine:** Automated geometric validation (`>= 42px` off all road polylines, `>= 64px` object spacing, 4-corner HUD exclusion masks).
+- **Obsidian KB Expansion:** Added `09 - Phase 2 OMEGA SECTOR (Levels 51-60).md`, updated `06 - Debugging & Postmortem Log.md` (Bugs 7 & 8), `00 - Home (MOC).md`, and `07 - Phase 2 Roadmap`.
+
+### Fixed
+- **Red-Bar Idle Extra Troops (`v3.0` → `v4.0`):** Replaced raw `map["objects"]` troop spawns with `Towers.objdef` `TroopOwner` Command Pads so extra heroes join Player Team with green HP bars and fight/respawn autonomously.
+- **World Map `MapNodeMiniboss` Crash (`libvsearth.so @ 0x0092f1f8`):** Diagnosed NULL dereference on `getChildByName("StarGateMapNode")` for Pin `60` and standardized all custom World Map pins (`51–60`) to `"placeholder-type": "MapNode"`.
+
+---
+
 ## [v2.0.0 — Base Build] — 2026-11-21
 
 ### Added

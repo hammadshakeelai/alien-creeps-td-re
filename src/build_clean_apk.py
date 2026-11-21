@@ -1,22 +1,35 @@
 """
-Alien Creeps TD - Ultimate Mod Builder (v2)
+Alien Creeps TD - Ultimate Mod Builder (v4 — OMEGA SECTOR 10-Level Expansion)
 Builds a single clean, signed, conflict-free monolithic APK from APKEditor-merged base:
-  - Patches libvsearth.so (SettingsService::fetch -> RET) so server never overwrites modded settings
+  - Patches libvsearth.so @ 0x009546AC (CBNZ -> B 0x009547E0) so remote settings never overwrite modded data
   - Unlocks ALL 10 heroes at Level 20 MAX with all abilities & 0.5s respawn
-  - Unlocks ALL 51 Campaign/Veteran/SpecOps levels + 60 Challenges + all Stargates
+  - Unlocks ALL 51 Campaign/Veteran/SpecOps levels + 57 Challenges + all Stargates
   - Infinite Credits (9,999,999), Gems (999,999), Energy (99,999),
     Jet Airstrikes (99,999), Helicopter Reinforcements (99,999),
     Cryo Bombs (99,999), Energy Boosts (99,999)
   - Zero wait times & 0.5s call-in cooldowns (Airstrike, Chopper, Cryo, EnergyBoost, Research)
-  - Unlocks ALL 188 Research upgrades & ALL 31 Tower Mods at max rarity
+  - Unlocks ALL Research upgrades & ALL 31 Tower Mods at max rarity
+  - ALWAYS 3 STARS ON WIN (2stars=0, 3stars=0) across EVERY level in the game (1-60 + M1 + Challenges!)
+  - Injects 3 True Player-Team Extra Allied Heroes (Green HP Bars, Selectable, Map-Wide Movable!)
+    via AlliedHeroPad_Gatling / AlliedHeroPad_Drone / AlliedHeroPad_Commando
+  - Adds 10 Brand-New Ultra-Hard, Marathon Dynamic-Route Custom Levels (Pins 51-60 / C1_12-C1_21,
+    30 total missions across Campaign, Veteran & Spec Ops) using 100% locally-bundled arenas!
   - Preserves Custom Level 1 (5,000 Gold, 50 Lives, 100 Energy, Custom Wave 4)
 """
 
 import json
-import os
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from custom_levels_builder import (
+    CUSTOM_LEVEL_SPECS,
+    add_worldmap_pins,
+    build_all_custom_levels,
+    inject_allied_hero_defs,
+)
 
 ZIPALIGN_CMD = r"C:\Users\HP\AppData\Local\Android\Sdk\build-tools\35.0.0\zipalign.exe"
 APKSIGNER_CMD = r"C:\Users\HP\AppData\Local\Android\Sdk\build-tools\35.0.0\apksigner.bat"
@@ -44,7 +57,7 @@ def encrypt_datasecure(data) -> bytes:
 
 def build_modded_apk(
     merged_apk_path: str = "build/proper_merged.apk",
-    output_apk_path: str = "AlienCreeps_Mod_v2.apk",
+    output_apk_path: str = "AlienCreeps_Mod_v4.apk",
     keystore_path: str = "mod.keystore",
     keystore_pass: str = "password123",
 ):
@@ -57,6 +70,7 @@ def build_modded_apk(
     output_apk = Path(output_apk_path)
 
     replacements = {}
+    additions = {}
 
     with zipfile.ZipFile(merged_apk, "r") as zin:
         all_names = zin.namelist()
@@ -72,7 +86,7 @@ def build_modded_apk(
         )
         so_bytes[SETTINGS_SKIP_OFFSET : SETTINGS_SKIP_OFFSET + 4] = SETTINGS_SKIP_PATCH
         replacements[so_key] = bytes(so_bytes)
-        print(f"[+] Patched libvsearth.so @ 0x{SETTINGS_SKIP_OFFSET:X} (CBNZ -> B 0x009547E0; keeps local DefaultSettings + fires SplashScreen callback!)")
+        print(f"[+] Patched libvsearth.so @ 0x{SETTINGS_SKIP_OFFSET:X} (CBNZ -> B 0x009547E0)")
 
         # ------------------------------------------------------------------
         # 2. Gather ALL Research IDs & zero out ALL research costs/wait times
@@ -94,20 +108,25 @@ def build_modded_apk(
         print(f"[+] Zeroed cost & wait times on all .researchdef files ({len(all_research_ids)} unique researches)")
 
         # ------------------------------------------------------------------
-        # 3. Unlock ALL levels in All.maplist & ALL challenges in All.challengeslist
+        # 3. Unlock ALL levels in All.maplist & register ALL 10 OMEGA SECTOR Levels (51-60)!
         # ------------------------------------------------------------------
         maplist_key = "assets/DataSecure/All.maplist"
         maplist = decrypt_datasecure(zin.read(maplist_key))
         map_progress_entries = [{"n": "C1_0e", "s": 3, "c": 1}]
         for entry in maplist.get("maps", []):
-            # entry = [label, mapCode, prereqMapCode, ...]
             if len(entry) >= 3:
                 entry[2] = None  # Remove prerequisite lock!
             map_code = entry[1]
             for suffix in ("e", "n", "h"):
                 map_progress_entries.append({"n": f"{map_code}{suffix}", "s": 3, "c": 1})
+
+        existing_pins = {row[0] for row in maplist["maps"]}
+        for sp in CUSTOM_LEVEL_SPECS:
+            if sp["pin"] not in existing_pins:
+                maplist["maps"].append([sp["pin"], sp["code"], None, None, None, 0, 0])
+                existing_pins.add(sp["pin"])
         replacements[maplist_key] = encrypt_datasecure(maplist)
-        print(f"[+] Unlocked all {len(maplist.get('maps', []))} maps in All.maplist")
+        print(f"[+] Unlocked all vanilla maps & registered {len(CUSTOM_LEVEL_SPECS)} new OMEGA SECTOR levels in All.maplist ({len(maplist['maps'])} total)")
 
         chal_key = "assets/DataSecure/All.challengeslist"
         chal_list = decrypt_datasecure(zin.read(chal_key))
@@ -136,7 +155,6 @@ def build_modded_apk(
             max_xp = updates[-1]["upgradeXP"]
             unlocked_abilities = [u["abilityUnlocked"] for u in updates if u.get("abilityUnlocked")]
 
-            # Also pull any extra upgrade names from Hero*.upgradedef
             udef_key = f"assets/DataSecure/{hname}.upgradedef"
             if udef_key in all_names:
                 udef = decrypt_datasecure(zin.read(udef_key))
@@ -154,7 +172,6 @@ def build_modded_apk(
             }
         print(f"[+] Built Level-20 MAX HeroDataStore for all {len(all_heroes)} heroes")
 
-        # Instant hero respawn (0.5s) in Guardians.objdef
         guard_key = "assets/DataSecure/Guardians.objdef"
         guards = decrypt_datasecure(zin.read(guard_key))
         for obj in guards.get("objects", []):
@@ -163,6 +180,21 @@ def build_modded_apk(
                     comp["resurrectionTime"] = 0.5
         replacements[guard_key] = encrypt_datasecure(guards)
         print("[+] Set instant hero respawn (0.5s) in Guardians.objdef")
+
+        # ------------------------------------------------------------------
+        # 4B. Inject True Player-Team Extra Allied Heroes (Towers.objdef + Troops.objdef)
+        # ------------------------------------------------------------------
+        towers_key = "assets/DataSecure/Towers.objdef"
+        troops_key = "assets/DataSecure/Troops.objdef"
+        towers_json = decrypt_datasecure(zin.read(towers_key))
+        troops_json = decrypt_datasecure(zin.read(troops_key))
+        towers_mod, troops_mod = inject_allied_hero_defs(towers_json, troops_json)
+        replacements[towers_key] = encrypt_datasecure(towers_mod)
+        replacements[troops_key] = encrypt_datasecure(troops_mod)
+        # Round-trip sanity check
+        assert any(o["name"] == "AlliedHeroPad_Gatling" for o in decrypt_datasecure(replacements[towers_key])["objects"])
+        assert any(o["name"] == "OmegaCommandoHero" for o in decrypt_datasecure(replacements[troops_key])["objects"])
+        print("[+] Injected 3 True Green-Bar Controllable Extra Allied Heroes (OmegaGatlingHero, OmegaSkyDroneHero, OmegaCommandoHero) & Command Pads!")
 
         # ------------------------------------------------------------------
         # 5. Zero Call-In Cooldowns (Jet Airstrike, Helicopter Backup, Cryo, EnergyBoost)
@@ -194,7 +226,6 @@ def build_modded_apk(
         settings_key = "assets/DataSecure/DefaultSettings.json"
         settings = decrypt_datasecure(zin.read(settings_key))
 
-        # Timestamp far in future + no remote sync + no ads
         settings["updatedAt"] = 2147483647
         if "netConfig" in settings:
             settings["netConfig"]["maxTimeNoSettingsUpdate"] = 2147483647
@@ -203,7 +234,6 @@ def build_modded_apk(
             if ad_k in settings and isinstance(settings[ad_k], dict):
                 settings[ad_k]["enabled"] = False
 
-        # All 10 heroes unlocked (strip iap, eventName, assosiatedIAPs) + free upgrades
         settings["heroes"]["available"] = [{"iap": None, "name": h} for h in all_heroes]
         settings["heroes"]["roster"] = [
             {"iap": None, "minVersion": "1.0.0", "name": h} for h in all_heroes
@@ -211,7 +241,6 @@ def build_modded_apk(
         settings["heroes"]["levelUpPrices"] = [0] * 25
         settings["heroes"]["minTimeBetweenShareUses"] = 0
 
-        # Unlock ALL Stargates in BOTH progression AND v2.progression
         for sg in settings.get("progression", {}).get("stargates", []):
             sg["required"] = 0
             sg["skipCost"] = 0
@@ -219,7 +248,6 @@ def build_modded_apk(
             sg["required"] = 0
             sg["skipCost"] = 0
 
-        # Zero research rush/premium costs
         if "research" in settings:
             for k in ("premiumCostPerDay", "premiumCostPerHour", "premiumCostPerMinute", "premiumCostPerWeek"):
                 if k in settings["research"]:
@@ -228,7 +256,6 @@ def build_modded_apk(
                 for k in settings["research"]["premiumCost"]:
                     settings["research"]["premiumCost"][k] = 0
 
-        # Zero call-in gift wait times & zero in-game care package gem costs
         if "callins" in settings:
             if "appGift" in settings["callins"]:
                 settings["callins"]["appGift"]["minTimeBetweenAppGifts"] = 0
@@ -247,7 +274,6 @@ def build_modded_apk(
             settings["v2"]["callins"]["appGift"]["bombsGifted"] = 99
             settings["v2"]["callins"]["appGift"]["reinforcementsGifted"] = 99
 
-        # Build ALL 31 Tower Mods at max valid rarity & value for TowerModDataStore
         tm_defs = decrypt_datasecure(zin.read("assets/DataSecure/TowerMods.moddef"))
         tm_cfg = settings.get("towerMods", {})
         available_mods = []
@@ -271,7 +297,6 @@ def build_modded_apk(
                 "new": False,
             })
 
-        # Populate FULL SUPER startingState for ALL DataStores!
         settings["newUserExperience"] = {
             "startingState": {
                 "Bank": {
@@ -313,7 +338,6 @@ def build_modded_apk(
         }
 
         enc_settings = encrypt_datasecure(settings)
-        # Round-trip check
         rt_s = decrypt_datasecure(enc_settings)
         assert rt_s["newUserExperience"]["startingState"]["Bank"]["d"]["balances"]["callin_bomb"] == 99999
         assert rt_s["newUserExperience"]["startingState"]["HeroDataStore"]["d"]["HeroGravitas"]["level"] == 20
@@ -322,41 +346,110 @@ def build_modded_apk(
         print(f"[+] Re-encrypted DefaultSettings.json ({len(enc_settings)} bytes, ALL stores verified)")
 
         # ------------------------------------------------------------------
-        # 7. Preserve Custom Level 1 (C1_1e.map) + boosted Tutorial (C1_0e.map)
+        # 7. GLOBAL ALWAYS-3-STARS-ON-WIN across EVERY vanilla .map + Custom Level 1!
         # ------------------------------------------------------------------
-        map_key = "assets/DataSecure/Levels/Area1/C1_1e.map"
-        level_map = decrypt_datasecure(zin.read(map_key))
-        level_map["description"]["gold"] = 5000
-        level_map["description"]["lives"] = 50
-        level_map["description"]["energy"] = 100
-        custom_wave_4 = {
-            "enemies": [
-                [0.5, 1, 0, 0, 1218609104],
-                [1.0, 1, 0, 1, 1218609104],
-                [1.5, 1, 0, 2, 1218609104],
-                [3.0, 1, 0, 0, 1218609104],
-                [4.0, 1, 0, 1, 1218609104],
-                [5.0, 1, 0, 2, 1218609104],
-                [8.0, 1, 0, 0, 1218609104],
-                [10.0, 1, 0, 1, 1218609104],
-                [15.0, 0, 0, 1, 1321273023],
-            ],
-            "prelaunchReward": 50,
-        }
-        level_map["waves"].append(custom_wave_4)
-        replacements[map_key] = encrypt_datasecure(level_map)
+        patched_vanilla_maps = 0
+        for fn in sorted(all_names):
+            if fn.startswith("assets/DataSecure/Levels/") and fn.endswith(".map"):
+                try:
+                    lmap = decrypt_datasecure(zin.read(fn))
+                except Exception:
+                    continue
+                if not isinstance(lmap, dict) or "description" not in lmap:
+                    continue
+                # Guarantee 3 stars on ANY win (even with 1 life left!)
+                lmap["description"]["2stars"] = 0
+                lmap["description"]["3stars"] = 0
 
-        tut_key = "assets/DataSecure/Levels/Area1/C1_0e.map"
-        tut_map = decrypt_datasecure(zin.read(tut_key))
-        tut_map["description"]["gold"] = 5000
-        tut_map["description"]["lives"] = 50
-        replacements[tut_key] = encrypt_datasecure(tut_map)
-        print("[+] Applied Custom Level 1 (5000 Gold, 50 Lives, 4 Waves) & Tutorial boosts")
+                # Preserve Custom Level 1 (C1_1e.map) & Tutorial (C1_0e.map) boosts
+                if fn == "assets/DataSecure/Levels/Area1/C1_1e.map":
+                    lmap["description"]["gold"] = 5000
+                    lmap["description"]["lives"] = 50
+                    lmap["description"]["energy"] = 100
+                    custom_wave_4 = {
+                        "enemies": [
+                            [0.5, 1, 0, 0, 1218609104],
+                            [1.0, 1, 0, 1, 1218609104],
+                            [1.5, 1, 0, 2, 1218609104],
+                            [3.0, 1, 0, 0, 1218609104],
+                            [4.0, 1, 0, 1, 1218609104],
+                            [5.0, 1, 0, 2, 1218609104],
+                            [8.0, 1, 0, 0, 1218609104],
+                            [10.0, 1, 0, 1, 1218609104],
+                            [15.0, 0, 0, 1, 1321273023],
+                        ],
+                        "prelaunchReward": 50,
+                    }
+                    lmap["waves"].append(custom_wave_4)
+                elif fn == "assets/DataSecure/Levels/Area1/C1_0e.map":
+                    lmap["description"]["gold"] = 5000
+                    lmap["description"]["lives"] = 50
+
+                replacements[fn] = encrypt_datasecure(lmap)
+                patched_vanilla_maps += 1
+        print(f"[+] Enabled ALWAYS-3-STARS-ON-WIN across all {patched_vanilla_maps} vanilla maps + preserved Custom Level 1")
+
+        # ------------------------------------------------------------------
+        # 7B. Build ALL 10 OMEGA SECTOR Mega-Levels (Pins 51-60 / C1_12-C1_21)!
+        # ------------------------------------------------------------------
+        custom_files, summary_rows = build_all_custom_levels(zin, decrypt_datasecure)
+        for fpath, payload in custom_files.items():
+            if fpath.endswith(".map"):
+                enc_map = encrypt_datasecure(payload)
+                # Round-trip verification
+                rt_m = decrypt_datasecure(enc_map)
+                assert rt_m["description"]["3stars"] == 0 and rt_m["description"]["2stars"] == 0
+                additions[fpath] = enc_map
+            else:
+                additions[fpath] = payload
+
+        print(f"[+] Compiled {len(summary_rows)} OMEGA SECTOR Custom Mega-Levels (30 .map files + 10 collision maps):")
+        for r in summary_rows:
+            print(
+                f"    Pin {r['pin']:2s} ({r['code']}) {r['title']:22s} | "
+                f"{r['waves']:2d} waves | {r['plots']:2d} plots | {r['teslas']} Teslas | "
+                f"{r['hero_pads']} HeroPads | {r['routes']} routes | {r['portals']} portals"
+            )
+
+        # Add ALL 10 WorldMap Pins (51..60) into WorldMap.layout & AltWorldMap.layout!
+        for wm_key in ("assets/Layouts/WorldMap.layout", "assets/Layouts/AltWorldMap.layout"):
+            wm_json = json.loads(zin.read(wm_key).decode("utf-8"))
+            wm_updated = add_worldmap_pins(wm_json, CUSTOM_LEVEL_SPECS)
+            replacements[wm_key] = json.dumps(wm_updated, separators=(",", ":")).encode("utf-8")
+        print("[+] Added WorldMap Pins 51-60 to WorldMap.layout & AltWorldMap.layout (zero overlap verified!)")
+
+        # Add custom mission titles & briefings in Missions.tsv & LevelDescription.tsv
+        missions_key = "assets/Text/en/Missions.tsv"
+        missions_txt = zin.read(missions_key).decode("utf-8").rstrip("\r\n")
+        for sp in CUSTOM_LEVEL_SPECS:
+            code = sp["code"]
+            if f"{code}_NAME" not in missions_txt:
+                missions_txt += (
+                    f"\n{code}_NAME\t{sp['title']}"
+                    f"\n{code}_DESC\t{sp['desc']}"
+                    f"\n{code}_V_DESC\t{sp['v_desc']}"
+                    f"\n{code}_SO_DESC\t{sp['so_desc']}"
+                )
+        replacements[missions_key] = (missions_txt + "\n").encode("utf-8")
+
+        ld_key = "assets/Text/en/LevelDescription.tsv"
+        ld_txt = zin.read(ld_key).decode("utf-8").rstrip("\r\n")
+        for sp in CUSTOM_LEVEL_SPECS:
+            code = sp["code"]
+            if f"{code}_NAME_NEW" not in ld_txt:
+                ld_txt += (
+                    f"\n{code}_NAME_NEW\t{sp['title']}"
+                    f"\n{code}_CONVO_1\t"
+                    f"\n{code}_CONVO_2\t"
+                    f"\n{code}_CONVO_3\t"
+                )
+        replacements[ld_key] = (ld_txt + "\n").encode("utf-8")
+        print("[+] Injected mission titles & briefings for all 10 custom levels into Missions.tsv & LevelDescription.tsv")
 
         # ------------------------------------------------------------------
         # 8. Write clean APK preserving ZIP_STORED for .so & resources.arsc
         # ------------------------------------------------------------------
-        print(f"[*] Packaging clean APK ({len(replacements)} modified files)...")
+        print(f"[*] Packaging clean APK ({len(replacements)} modified, {len(additions)} new files)...")
         with zipfile.ZipFile(unaligned_apk, "w") as zout:
             for item in zin.infolist():
                 if item.filename.startswith("META-INF/") and (
@@ -374,6 +467,11 @@ def build_modded_apk(
                 new_info.compress_type = compress_type
                 new_info.external_attr = item.external_attr
                 zout.writestr(new_info, data, compress_type=compress_type)
+
+            for new_name, new_data in additions.items():
+                new_info = zipfile.ZipInfo(new_name)
+                new_info.compress_type = zipfile.ZIP_DEFLATED
+                zout.writestr(new_info, new_data, compress_type=zipfile.ZIP_DEFLATED)
 
     # 9. Zipalign & Sign (v1/v2/v3 only, NO v4 .idsig!)
     print("[*] Running zipalign...")
@@ -400,7 +498,7 @@ def build_modded_apk(
 
     unaligned_apk.unlink(missing_ok=True)
     aligned_apk.unlink(missing_ok=True)
-    print(f"[+] SUCCESS! Built Ultimate Mod APK: {output_apk} ({round(output_apk.stat().st_size / (1024*1024), 2)} MB)")
+    print(f"[+] SUCCESS! Built OMEGA SECTOR Mod APK: {output_apk} ({round(output_apk.stat().st_size / (1024*1024), 2)} MB)")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 title: Alien Creeps TD RE — Home (MOC)
 aliases: [Home, MOC, Index]
 tags: [moc, reverse-engineering, alien-creeps, android, arm64]
-status: phase-1-complete
+status: phase-2-complete
 target_version: 2.32.12 (1788441680)
 created: 2026-11-21
 ---
@@ -23,10 +23,11 @@ created: 2026-11-21
 - [[04 - DataStore Schemas & Save Architecture]] — Verified C++ `serialize`/`deserialize` formats for `Bank`, `HeroDataStore`, `MapProgressDataStore`, `ResearchDataStore`, and `TowerModDataStore`.
 - [[05 - Map, Wave & Cooldown Formats]] — Complete `.map`, `All.maplist`, `All.challengeslist`, `Objects.objdef`, `Guardians.objdef`, `.researchdef`, and `.upgradedef` anatomy.
 
-### Engineering Operations & Next Phases
-- [[06 - Debugging & Postmortem Log]] — Chronological log of all 6 real-world hardware bugs diagnosed and solved via `adb logcat` on Samsung Galaxy S23 Ultra (`SM_S918U`).
-- [[07 - Phase 2 Roadmap (Custom Levels 52+)]] — Blueprint for adding brand-new campaign maps (`52+`), custom world-map nodes, custom wave editors, and a level studio.
+### Engineering Operations & Custom Campaigns
+- [[06 - Debugging & Postmortem Log]] — Chronological log of all 8 real-world hardware bugs diagnosed and solved via `adb logcat` on Samsung Galaxy S23 Ultra (`SM_S918U`).
+- [[07 - Phase 2 Roadmap (Custom Levels 52+)]] — Blueprint and completed milestones for adding brand-new custom stages (`51–60`), dynamic routes, and extra heroes.
 - [[08 - Playtest & Base Build v2.0 Manifest]] — Verified hardware playtest metrics, build hashes, and 1-command reproduction guide for Base Build `v2.0`.
+- [[09 - Phase 2 OMEGA SECTOR (Levels 51-60)]] — Full technical dossier for the 10-Level, 30-Mission **OMEGA SECTOR** expansion (`Pins 51–60`), 6-Hero Allied Command Pads, Live Teleporter Portals, TunnelBeast Bosses, and Global Always-3-Stars patch.
 
 ---
 
@@ -39,11 +40,11 @@ flowchart TD
     MERGE --> ASSETS["assets/DataSecure/*<br/>Length-Seeded Rolling Cipher"]
 
     ASSETS --> SETTINGS["DefaultSettings.json<br/>All 5 DataStores + 0-Star Stargates"]
-    ASSETS --> MAPS["All.maplist / All.challengeslist<br/>C1_1e.map (Custom Wave 4)"]
-    ASSETS --> DEFS["16x .researchdef / 4x Call-In .upgradedef<br/>Objects.objdef / Guardians.objdef"]
+    ASSETS --> MAPS["247 Maps (Always 3-Star) + 10 OMEGA SECTOR Levels<br/>Pins 51-60 / Dynamic Routes / Portals / TunnelBeasts"]
+    ASSETS --> DEFS["16x .researchdef / 4x Call-In .upgradedef<br/>Towers.objdef + Troops.objdef (4 Extra Controllable Heroes)"]
 
-    BINARY & SETTINGS & MAPS & DEFS --> PACK["src/build_clean_apk.py<br/>ZIP_STORED .so + zipalign -p 4 + apksigner (v1/v2/v3)"]
-    PACK --> APK["AlienCreeps_Mod_v2.apk<br/>114.76 MB Standalone Build"]
+    BINARY & SETTINGS & MAPS & DEFS --> PACK["src/build_clean_apk.py + custom_levels_builder.py<br/>ZIP_STORED .so + zipalign -p 4 + apksigner (v1/v2/v3)"]
+    PACK --> APK["AlienCreeps_Mod_v4.apk<br/>115.63 MB Standalone Build"]
 ```
 
 ---
@@ -53,5 +54,5 @@ flowchart TD
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | **Phase 1** | Full RE, Crypto Crack, Server-Lock Patch, All Unlocks, Zero Cooldowns, Custom Level 1 Proof-of-Concept | **COMPLETE & VERIFIED ON DEVICE** |
-| **Phase 2** | Brand-New Custom Levels (`52+`), World Map Node Injection, Custom Level Builder | **NEXT UP** |
+| **Phase 2** | **OMEGA SECTOR (`Levels 51–60`, 30 Missions)**: Dynamic Mid-Game Breaches, Live Teleporter Portals, TunnelBeasts, 24–28 Weapon Circles, 6 Controllable Heroes, Global Always-3-Stars | **COMPLETE & DEPLOYED (`v4.0`)** |
 | **Phase 3** | Interactive Visual Wave/Map Studio & Automated Mod Packager | **PLANNED** |

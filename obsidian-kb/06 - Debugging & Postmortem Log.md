@@ -62,7 +62,32 @@ All bugs below were encountered and verified on real hardware (**Samsung Galaxy 
 
 ---
 
+## Bug 7: Red-Bar Idle Extra Troops Placed Directly in `map["objects"]` (`v3.0`)
+- **Symptom:** Placing `RangeMiniHero` and `miniTank` directly in `C1_12e.map -> objects` spawned them visually on the map, but their HP bars turned **red** and they did not fight alongside the player's heroes.
+- **Root Cause:** Direct `map["objects"]` troop spawns lack a `TroopOwner` parent component, so `libvsearth.so` never binds them to the Player Team or a rally controller.
+- **Fix:** Added 3 custom non-sellable `Towers.objdef` Command Pads (`AlliedHeroPad_Gatling`, `AlliedHeroPad_Drone`, `AlliedHeroPad_Commando`, cloned from `ArtilleryTowerSpec2` with `TroopOwner` `freeUnits: true`, `range: 950`, `timeToRespawn: 4`) spawning 3 custom `Selectable` hero-tier units in `Troops.objdef` (`OmegaGatlingHero`, `OmegaSkyDroneHero`, `OmegaCommandoHero`). Because `Towers.objdef` entities belong to the Player Team, all 4 extra heroes spawn with **green HP bars**, fight autonomously, respawn every 4s, and move map-wide.
+
+---
+
+## Bug 8: `SIGSEGV` NULL Dereference on World Map (`0x0092f1f8`) via `MapNodeMiniboss`
+- **Symptom:** App crashed with `Fatal signal 11 (SIGSEGV), fault addr 0x0` at `libvsearth.so + 0x0092f1f8` right after accepting TOS when Pin `60` (`C1_21`) used `"placeholder-type": "MapNodeMiniboss"`.
+- **Root Cause:** ARM64 disassembly at `0x0092f1d8..0x0092f204`:
+  ```asm
+  0x0092f1d8: ldr  x8, [x19, #0x360]      ; mapInfo
+  0x0092f1dc: ldr  w8, [x8, #0xb0]        ; 1 if All.maplist[3] == "miniboss", else 0
+  0x0092f1e0: cmp  w8, #1
+  0x0092f1e4: b.eq 0x0092f208             ; skip StarGateMapNode lookup for true minibosses
+  0x0092f1e8: adrp/add x1, "StarGateMapNode"
+  0x0092f1f4: bl   findChildByName        ; returns NULL on MapNodeMiniboss.layout!
+  0x0092f1f8: ldr  x8, [x0]               ; CRASH: NULL deref!
+  ```
+  `MapNode.layout` contains a `"StarGateMapNode"` child, whereas `MapNodeMiniboss.layout` does **not** — it is only safe when `All.maplist` column 3 is `"miniboss"`.
+- **Fix:** Switched Pin `60` to `"placeholder-type": "MapNode"`. World Map loaded cleanly with all 61 pins (`1–50`, `M1`, `51–60`) and zero crashes.
+
+---
+
 ## Related Notes
 - [[01 - Architecture & Split APK Pipeline]]
 - [[02 - DataSecure Encryption Specification]]
 - [[03 - Native Binary Patches (libvsearth.so)]]
+- [[09 - Phase 2 OMEGA SECTOR (Levels 51-60)]]
