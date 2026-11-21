@@ -1,0 +1,26 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "tag:#moc", "color": { "a": 1, "rgb": 61695 } },
+    { "query": "tag:#cryptography", "color": { "a": 1, "rgb": 65416 } },
+    { "query": "tag:#arm64", "color": { "a": 1, "rgb": 16737894 } },
+    { "query": "tag:#debugging", "color": { "a": 1, "rgb": 16755200 } },
+    { "query": "tag:#roadmap", "color": { "a": 1, "rgb": 11184895 } }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 220
+}

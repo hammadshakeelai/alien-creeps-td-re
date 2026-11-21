@@ -1,0 +1,580 @@
+{
+    "stage_id": 51,
+    "stage_name": "Custom Level 51 - Extreme Survival",
+    "map_id": "map_arena_03",
+    "starting_cash": 2500,
+    "starting_health": 30,
+    "total_waves": 25,
+    "waves": [
+        {
+            "wave_number": 1,
+            "delay_before_start": 9.8,
+            "creeps": [
+                {
+                    "creep_id": 101,
+                    "count": 9,
+                    "interval": 0.7,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 102,
+                    "count": 5,
+                    "interval": 1.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 2,
+            "delay_before_start": 9.6,
+            "creeps": [
+                {
+                    "creep_id": 101,
+                    "count": 10,
+                    "interval": 0.7,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 102,
+                    "count": 6,
+                    "interval": 1.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 3,
+            "delay_before_start": 9.4,
+            "creeps": [
+                {
+                    "creep_id": 101,
+                    "count": 11,
+                    "interval": 0.7,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 102,
+                    "count": 7,
+                    "interval": 1.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 4,
+            "delay_before_start": 9.2,
+            "creeps": [
+                {
+                    "creep_id": 101,
+                    "count": 12,
+                    "interval": 0.7,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 102,
+                    "count": 8,
+                    "interval": 1.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 5,
+            "delay_before_start": 9.0,
+            "creeps": [
+                {
+                    "creep_id": 101,
+                    "count": 14,
+                    "interval": 0.7,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 102,
+                    "count": 8,
+                    "interval": 1.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 6,
+            "delay_before_start": 8.8,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 19,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 5,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 11,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 7,
+            "delay_before_start": 8.6,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 20,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 6,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 12,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 8,
+            "delay_before_start": 8.4,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 22,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 6,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 13,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 9,
+            "delay_before_start": 8.2,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 23,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 7,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 14,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 10,
+            "delay_before_start": 8.0,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 25,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 7,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 15,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 11,
+            "delay_before_start": 7.8,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 26,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 7,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 15,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 12,
+            "delay_before_start": 7.6,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 28,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 8,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 16,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 13,
+            "delay_before_start": 7.4,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 29,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 8,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 17,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 14,
+            "delay_before_start": 7.199999999999999,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 31,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 9,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 18,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 15,
+            "delay_before_start": 7.0,
+            "creeps": [
+                {
+                    "creep_id": 102,
+                    "count": 32,
+                    "interval": 0.6,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 103,
+                    "count": 9,
+                    "interval": 1.8,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 106,
+                    "count": 19,
+                    "interval": 1.2,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 16,
+            "delay_before_start": 6.8,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 68,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 20,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 1,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 17,
+            "delay_before_start": 6.6,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 71,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 21,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 1,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 18,
+            "delay_before_start": 6.4,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 74,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 22,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 1,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 19,
+            "delay_before_start": 6.199999999999999,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 77,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 23,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 1,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 20,
+            "delay_before_start": 6.0,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 80,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 24,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 1,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 21,
+            "delay_before_start": 5.8,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 83,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 24,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 2,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 22,
+            "delay_before_start": 5.6,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 86,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 25,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 2,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 23,
+            "delay_before_start": 5.3999999999999995,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 88,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 26,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 2,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 24,
+            "delay_before_start": 5.199999999999999,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 92,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 27,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 3,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        },
+        {
+            "wave_number": 25,
+            "delay_before_start": 5.0,
+            "creeps": [
+                {
+                    "creep_id": 105,
+                    "count": 95,
+                    "interval": 0.3,
+                    "path_index": 0
+                },
+                {
+                    "creep_id": 104,
+                    "count": 28,
+                    "interval": 1.0,
+                    "path_index": 1
+                },
+                {
+                    "creep_id": 108,
+                    "count": 3,
+                    "interval": 5.0,
+                    "path_index": 0
+                }
+            ]
+        }
+    ]
+}

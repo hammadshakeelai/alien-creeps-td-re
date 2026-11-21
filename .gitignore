@@ -1,0 +1,36 @@
+# ============================================================
+# Proprietary Game Binaries & Extracted Assets (DO NOT COMMIT)
+# ============================================================
+*.apk
+*.xapk
+*.apks
+*.idsig
+*.obb
+*.so
+*.so.bak
+build/
+xapk_extracted/
+dist/
+
+# ============================================================
+# Signing Keys & Secrets (DO NOT COMMIT)
+# ============================================================
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# ============================================================
+# Python & OS Artifacts
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+test_decrypt.py
