@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Arch-ARM64%20ELF64-FF4F8B?style=for-the-badge" alt="Architecture" />
   <img src="https://img.shields.io/badge/Build-v4.0%20OMEGA%20SECTOR-blueviolet?style=for-the-badge" alt="Build v4.0 OMEGA SECTOR" />
   <img src="https://img.shields.io/badge/Custom%20Levels-10%20Mega%20Levels%20(51--60)-orange?style=for-the-badge" alt="Custom Levels 51-60" />
+  <img src="https://img.shields.io/badge/Status-Complete%20%26%20Closed-success?style=for-the-badge" alt="Status Complete and Closed" />
   <img src="https://img.shields.io/badge/Obsidian-Knowledge%20Base-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white" alt="Obsidian KB" />
 </p>
 
@@ -123,9 +124,12 @@ This repository includes a complete, graph-linked **Obsidian Vault** in [`obsidi
 ├── obsidian-kb/                    # Full Obsidian Vault (open directly in Obsidian)
 │   ├── .obsidian/graph.json        # Pre-configured Graph View tag colors
 │   ├── 00 - Home (MOC).md
-│   └── 01..08 *.md
+│   └── 01..09 *.md
+├── scripts/
+│   └── re/                         # 41 standalone RE inspection, ARM64 disasm & APK verification scripts
 ├── src/
-│   ├── build_clean_apk.py          # Primary 1-command Base Build v2.0 compiler & signer
+│   ├── build_clean_apk.py          # Primary 1-command v4.0 OMEGA SECTOR compiler & signer
+│   ├── custom_levels_builder.py    # 10-Level (51-60) dynamic-route, portal & 6-Hero level compiler
 │   ├── apply_level1_mod.py         # Standalone Level 1 & DefaultSettings modifier
 │   ├── apk_analyzer.py             # APK / XAPK inspector
 │   ├── il2cpp_patcher.py           # ARM64/ARMv7 native binary patch helper
@@ -142,7 +146,7 @@ This repository includes a complete, graph-linked **Obsidian Vault** in [`obsidi
 
 ---
 
-## Quick Start — Reproducing Base Build `v2.0`
+## Quick Start — Reproducing `v4.0` OMEGA SECTOR Build
 
 > **Legal Notice:** No proprietary game binaries (`.apk`, `.xapk`, `.so`), extracted assets, or private signing keystores are included in this repository (see `.gitignore`). Supply your own legally obtained copy of Alien Creeps TD `v2.32.12` to build locally.
 
@@ -160,21 +164,23 @@ java -jar C:\tools\apkeditor\APKEditor.jar m -i "<path-to-xapk>" -o build\proper
 # 2. Generate a local signing keystore (first time only)
 keytool -genkey -v -keystore mod.keystore -alias modkey -keyalg RSA -keysize 2048 -validity 10000 -storepass password123 -keypass password123 -dname "CN=AlienCreepsMod, OU=Gaming, O=ModCommunity, C=US"
 
-# 3. Build, align, and sign AlienCreeps_Mod_v2.apk (v1/v2/v3, NO v4 .idsig)
+# 3. Build, align, and sign AlienCreeps_Mod_v4.apk (v1/v2/v3, NO v4 .idsig)
 python src/build_clean_apk.py
 
 # 4. Install cleanly onto your Android device via USB (fresh data so startingState applies)
 adb shell pm clear --user 0 com.outplayentertainment.aliencreeps
-adb install --no-incremental --user 0 -r AlienCreeps_Mod_v2.apk
+adb install --no-incremental --user 0 -r AlienCreeps_Mod_v4.apk
 ```
 
 ---
 
-## Roadmap
+## Project Closure & Roadmap
+
+> **Project Closed (`v4.0.0-omega-sector`):** All research, tooling, custom campaign expansion (`Levels 51–60`), and Obsidian documentation goals are complete and archived.
 
 - [x] **Phase 1 (Complete):** Reverse-engineer `libvsearth.so`, crack `DataSecure` crypto, bypass remote settings overwrite without hanging `SplashScreen`, unlock all 51 levels + 57 challenges + 10 Level-20 heroes + 114 researches + 31 tower mods + infinite call-ins with 0.5s cooldowns, verify Custom Level 1 on real hardware, build Obsidian Knowledge Base.
 - [x] **Phase 2 (Complete — `v4.0` OMEGA SECTOR):** Reverse-engineered World Map layouts (`WorldMap.layout` / `AltWorldMap.layout`), cracked the 31-bit SDBM enemy hash registry, engineered 6-Hero player-team `TroopOwner` Command Pads + Live Teleporter Portals + Triple TunnelBeasts + automated road-safe `TowerPlot` geometry, shipped **10 brand-new mega-levels (`Pins 51–60`, 30 missions)** and global **Always-3-Stars-On-Win**.
-- [ ] **Phase 3 (Planned):** Visual drag-and-drop wave/socket editor for designing and packaging custom levels.
+- [ ] **Future Idea (Deferred):** Visual drag-and-drop wave/socket editor for designing and packaging custom levels.
 
 ---
 
